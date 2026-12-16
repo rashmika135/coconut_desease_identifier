@@ -43,6 +43,21 @@
                 <div id="confidenceFill" class="confidence-fill"></div>
             </div>
 
+            <div class="heatmap-section">
+                <h3>Grad-CAM Heatmap</h3>
+                <div class="heatmap-images">
+                    <div>
+                        <p>Original image</p>
+                        <img id="originalImage" alt="Original uploaded leaf">
+                    </div>
+                    <div>
+                        <p>Grad-CAM result</p>
+                        <img id="heatmapImage" alt="Grad-CAM heatmap of the uploaded leaf">
+                    </div>
+                </div>
+                <p>Red areas contributed more strongly to this prediction. The heatmap is an explanation of the model, not a confirmed disease location.</p>
+            </div>
+
             <div class="condition-info">
                 <h3>About this result</h3>
 

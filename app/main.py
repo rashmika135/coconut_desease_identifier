@@ -1,4 +1,5 @@
 from pathlib import Path
+import base64
 import io
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
@@ -7,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 
 from src.model import predict_image
+from src.gradcam import generate_gradcam
 
 
 project_root = Path(__file__).resolve().parents[1]
@@ -53,5 +55,14 @@ async def predict(file: UploadFile = File(...)):
             detail='The uploaded file could not be read as an image.')
 
     prediction, confidence = predict_image(image)
+    heatmap = generate_gradcam(image, prediction)
 
-    return {'prediction': prediction,'confidence': confidence}
+    buffer = io.BytesIO()
+    heatmap.save(buffer, format='PNG')
+    heatmap_base64 = base64.b64encode(buffer.getvalue()).decode('utf-8')
+
+    return {
+        'prediction': prediction,
+        'confidence': confidence,
+        'heatmap': heatmap_base64
+    }

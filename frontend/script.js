@@ -6,6 +6,8 @@ const result = document.getElementById('result');
 const predictionText = document.getElementById('predictionText');
 const confidenceText = document.getElementById('confidenceText');
 const confidenceFill = document.getElementById('confidenceFill');
+const heatmapImage = document.getElementById('heatmapImage');
+const originalImage = document.getElementById('originalImage');
 const meaningText = document.getElementById('meaningText');
 const causeText = document.getElementById('causeText');
 const actionText = document.getElementById('actionText');
@@ -102,6 +104,8 @@ predictButton.addEventListener('click', async function () {
         predictionText.textContent = name;
         confidenceText.textContent = `${confidence}%`;
         confidenceFill.style.width = `${confidence}%`;
+        heatmapImage.src = `data:image/png;base64,${data.heatmap}`;
+        originalImage.src = preview.src;
 
         if (info) {
             meaningText.textContent = info.meaning;
@@ -119,6 +123,8 @@ predictButton.addEventListener('click', async function () {
         predictionText.textContent = 'Prediction failed';
         confidenceText.textContent = '';
         confidenceFill.style.width = '0%';
+        heatmapImage.removeAttribute('src');
+        originalImage.removeAttribute('src');
         meaningText.textContent = error.message;
         causeText.textContent = '';
         actionText.textContent = '';
