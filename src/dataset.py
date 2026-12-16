@@ -4,6 +4,8 @@ from PIL import Image
 from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
 
+from src.classes import label_map
+
 folder_map = {
     'Healthy_Leaves': 'Healthy',
     'CCI_Leaflets': 'CCI',
