@@ -12,7 +12,6 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-Test-Path .github/workflows/ci.yml
     steps:
       - name: Get project code
         uses: actions/checkout@v7
