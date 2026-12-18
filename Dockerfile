@@ -14,6 +14,7 @@ COPY app/ app/
 COPY frontend/ frontend/
 COPY src/ src/
 COPY models/coconut_resnet18.pth models/coconut_resnet18.pth
+COPY cd-verification.txt cd-verification.txt
 
 EXPOSE 8000
 
